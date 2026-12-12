@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+.env
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Streamlit
+.streamlit/secrets.toml
+
+# Raw & large data artifacts
+data/raw/
+*.csv
+*.parquet
+*.pkl
+*.h5
+
+# Keep documentation and directory placeholders
+!data/README.md
+!**/.gitkeep
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini

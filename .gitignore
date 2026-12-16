@@ -22,6 +22,8 @@ data/raw/
 
 # Keep documentation and directory placeholders
 !data/README.md
+!data/reference/
+!data/reference/**
 !**/.gitkeep
 
 # OS

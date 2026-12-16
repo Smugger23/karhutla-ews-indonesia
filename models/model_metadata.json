@@ -1,0 +1,330 @@
+{
+  "task_mode": "binary_probabilistic_siaga",
+  "best_model_name": "XGBoost",
+  "best_model_params": {
+    "n_estimators": 350,
+    "max_depth": 5,
+    "learning_rate": 0.05,
+    "scale_pos_weight": 1.0
+  },
+  "snpp_cutoff_date": "2026-11-02",
+  "t_siaga_threshold": 131.0,
+  "prob_threshold": 0.44,
+  "alert_cuts": {
+    "low_max": 0.3,
+    "high_min": 0.44
+  },
+  "binary_labels": {
+    "0": "Non-Siaga",
+    "1": "Siaga"
+  },
+  "features": [
+    "hotspot_today",
+    "hotspot_sum_3d",
+    "hotspot_sum_7d",
+    "hotspot_sum_14d",
+    "hotspot_sum_30d",
+    "hotspot_ewm_7d",
+    "hotspot_trend_7d",
+    "hotspot_max_7d",
+    "days_since_last_hotspot",
+    "precipitation_sum",
+    "temperature_2m_max",
+    "relative_humidity_2m_mean",
+    "wind_speed_10m_max",
+    "rain_sum_7d",
+    "rain_sum_14d",
+    "rain_sum_30d",
+    "temp_max_7d",
+    "rh_mean_7d",
+    "dry_spell",
+    "month_sin",
+    "month_cos",
+    "is_dry_season",
+    "oni",
+    "province_code",
+    "peat_share_pct",
+    "is_peat_province",
+    "lat",
+    "lon"
+  ],
+  "feature_groups": {
+    "Riwayat Hotspot (Lag)": [
+      "hotspot_today",
+      "hotspot_sum_3d",
+      "hotspot_sum_7d",
+      "hotspot_sum_14d",
+      "hotspot_sum_30d",
+      "hotspot_ewm_7d",
+      "hotspot_trend_7d",
+      "hotspot_max_7d",
+      "days_since_last_hotspot"
+    ],
+    "Cuaca dan Kekeringan": [
+      "precipitation_sum",
+      "temperature_2m_max",
+      "relative_humidity_2m_mean",
+      "wind_speed_10m_max",
+      "rain_sum_7d",
+      "rain_sum_14d",
+      "rain_sum_30d",
+      "temp_max_7d",
+      "rh_mean_7d",
+      "dry_spell"
+    ],
+    "Musim dan Iklim Global": [
+      "month_sin",
+      "month_cos",
+      "is_dry_season",
+      "oni"
+    ],
+    "Karakteristik Wilayah": [
+      "province_code",
+      "peat_share_pct",
+      "is_peat_province",
+      "lat",
+      "lon"
+    ]
+  },
+  "province_to_code": {
+    "Aceh": 0,
+    "Bali": 1,
+    "Bangka-Belitung Islands": 2,
+    "Banten": 3,
+    "Bengkulu": 4,
+    "Central Java": 5,
+    "Central Kalimantan": 6,
+    "Central Sulawesi": 7,
+    "East Java": 8,
+    "East Kalimantan": 9,
+    "East Nusa Tenggara": 10,
+    "Gorontalo": 11,
+    "Jakarta Special Capital Region": 12,
+    "Jambi": 13,
+    "Lampung": 14,
+    "Maluku": 15,
+    "North Kalimantan": 16,
+    "North Maluku": 17,
+    "North Sulawesi": 18,
+    "North Sumatra": 19,
+    "Papua": 20,
+    "Riau": 21,
+    "Riau Islands": 22,
+    "South Kalimantan": 23,
+    "South Sulawesi": 24,
+    "South Sumatra": 25,
+    "Southeast Sulawesi": 26,
+    "Special Region of Yogyakarta": 27,
+    "West Java": 28,
+    "West Kalimantan": 29,
+    "West Nusa Tenggara": 30,
+    "West Papua": 31,
+    "West Sulawesi": 32,
+    "West Sumatra": 33
+  },
+  "test_comparison": [
+    {
+      "Model": "Baseline Persistensi",
+      "Accuracy": 0.9149433686518086,
+      "Precision_Siaga": 0.7447623338589773,
+      "Recall_Siaga": 0.7345034436791824,
+      "F1_Siaga": 0.7395973154362416,
+      "ROC_AUC": NaN,
+      "PR_AUC": NaN
+    },
+    {
+      "Model": "Random Forest (thr=0.42)",
+      "Accuracy": 0.9296309828279138,
+      "Precision_Siaga": 0.7917516428733288,
+      "Recall_Siaga": 0.7762719395689847,
+      "F1_Siaga": 0.7839353825443123,
+      "ROC_AUC": 0.9651732471711869,
+      "PR_AUC": 0.8745826331141352
+    },
+    {
+      "Model": "XGBoost (thr=0.44)",
+      "Accuracy": 0.9320058458165875,
+      "Precision_Siaga": 0.8064066852367688,
+      "Recall_Siaga": 0.7718284825594313,
+      "F1_Siaga": 0.7887387898739925,
+      "ROC_AUC": 0.967720268633197,
+      "PR_AUC": 0.8828313364315891
+    }
+  ],
+  "ablation_results": [
+    {
+      "Skenario": "Model Lengkap (28 fitur)",
+      "Accuracy": 0.9320058458165875,
+      "Precision_Siaga": 0.8064066852367688,
+      "Recall_Siaga": 0.7718284825594313,
+      "F1_Siaga": 0.7887387898739925,
+      "ROC_AUC": 0.967720268633197,
+      "PR_AUC": 0.8828313364315891,
+      "Delta_F1_Siaga": 0.0,
+      "Delta_ROC_AUC": 0.0
+    },
+    {
+      "Skenario": "Tanpa Riwayat Hotspot (Lag)",
+      "Accuracy": 0.9008403361344538,
+      "Precision_Siaga": 0.6857974630900395,
+      "Recall_Siaga": 0.7327260608753611,
+      "F1_Siaga": 0.708485499462943,
+      "ROC_AUC": 0.9459283121297622,
+      "PR_AUC": 0.8146626901839329,
+      "Delta_F1_Siaga": -0.08025329041104945,
+      "Delta_ROC_AUC": -0.021791956503434795
+    },
+    {
+      "Skenario": "Tanpa Cuaca dan Kekeringan",
+      "Accuracy": 0.9306540007307271,
+      "Precision_Siaga": 0.7959972708664999,
+      "Recall_Siaga": 0.7776049766718507,
+      "F1_Siaga": 0.7866936390200044,
+      "ROC_AUC": 0.9660286986234755,
+      "PR_AUC": 0.8795122554981077,
+      "Delta_F1_Siaga": -0.0020451508539880425,
+      "Delta_ROC_AUC": -0.0016915700097215325
+    },
+    {
+      "Skenario": "Tanpa Musim dan Iklim Global",
+      "Accuracy": 0.9283156740957252,
+      "Precision_Siaga": 0.8166625093539536,
+      "Recall_Siaga": 0.727393912463897,
+      "F1_Siaga": 0.7694477085781434,
+      "ROC_AUC": 0.9643654333319257,
+      "PR_AUC": 0.8720152464250946,
+      "Delta_F1_Siaga": -0.01929108129584911,
+      "Delta_ROC_AUC": -0.0033548353012713417
+    },
+    {
+      "Skenario": "Tanpa Karakteristik Wilayah",
+      "Accuracy": 0.9282426013883814,
+      "Precision_Siaga": 0.8063269741608308,
+      "Recall_Siaga": 0.7418351477449455,
+      "F1_Siaga": 0.7727377921777366,
+      "ROC_AUC": 0.9624083128960833,
+      "PR_AUC": 0.8690488330584859,
+      "Delta_F1_Siaga": -0.016000997696255848,
+      "Delta_ROC_AUC": -0.005311955737113738
+    }
+  ],
+  "error_analysis": [
+    {
+      "Segmen": "Musim Kemarau (Mei-Okt)",
+      "n": 15062,
+      "Accuracy": 0.8948346833089895,
+      "Precision_Siaga": 0.8162621359223301,
+      "Recall_Siaga": 0.8026252983293556,
+      "F1_Siaga": 0.8093862815884476,
+      "ROC_AUC": 0.9540971333161228,
+      "PR_AUC": 0.9033716436407977
+    },
+    {
+      "Segmen": "Musim Hujan (Nov-Apr)",
+      "n": 12308,
+      "Accuracy": 0.9774943126421839,
+      "Precision_Siaga": 0.5904255319148937,
+      "Recall_Siaga": 0.35691318327974275,
+      "F1_Siaga": 0.44488977955911824,
+      "ROC_AUC": 0.9479191877283362,
+      "PR_AUC": 0.4829101369038572
+    },
+    {
+      "Segmen": "Sumatra & Kalimantan (Gambut)",
+      "n": 11270,
+      "Accuracy": 0.9078083407275954,
+      "Precision_Siaga": 0.7752391073326249,
+      "Recall_Siaga": 0.7031325301204819,
+      "F1_Siaga": 0.7374273439474349,
+      "ROC_AUC": 0.9427905422669471,
+      "PR_AUC": 0.8361095651954732
+    },
+    {
+      "Segmen": "Wilayah Non-Gambut / Lainnya",
+      "n": 16100,
+      "Accuracy": 0.948944099378882,
+      "Precision_Siaga": 0.8305853256389117,
+      "Recall_Siaga": 0.8305853256389117,
+      "F1_Siaga": 0.8305853256389117,
+      "ROC_AUC": 0.9813636786212838,
+      "PR_AUC": 0.9165904109834309
+    }
+  ],
+  "top_features": [
+    {
+      "feature": "hotspot_ewm_7d",
+      "importance_mean": 0.028224709458739405,
+      "importance_std": 0.000556197380490822
+    },
+    {
+      "feature": "hotspot_sum_30d",
+      "importance_mean": 0.022234160969172613,
+      "importance_std": 0.0008826969347849201
+    },
+    {
+      "feature": "peat_share_pct",
+      "importance_mean": 0.0049413844313743295,
+      "importance_std": 0.0003642932986018894
+    },
+    {
+      "feature": "month_cos",
+      "importance_mean": 0.0032415426215944175,
+      "importance_std": 0.0006168884161692318
+    },
+    {
+      "feature": "precipitation_sum",
+      "importance_mean": 0.0028045580126133006,
+      "importance_std": 0.00021693745230416767
+    },
+    {
+      "feature": "oni",
+      "importance_mean": 0.0022061345200645064,
+      "importance_std": 0.0002148828563977212
+    },
+    {
+      "feature": "hotspot_today",
+      "importance_mean": 0.0017856098057918324,
+      "importance_std": 0.00014135207290125282
+    },
+    {
+      "feature": "lon",
+      "importance_mean": 0.0017241444374135328,
+      "importance_std": 0.00020054575694382018
+    },
+    {
+      "feature": "month_sin",
+      "importance_mean": 0.001655308868972427,
+      "importance_std": 0.00011286408152831988
+    },
+    {
+      "feature": "rain_sum_30d",
+      "importance_mean": 0.0016345568007634982,
+      "importance_std": 0.00022525872675412955
+    },
+    {
+      "feature": "temp_max_7d",
+      "importance_mean": 0.001210511060369912,
+      "importance_std": 0.00023536399522824472
+    },
+    {
+      "feature": "lat",
+      "importance_mean": 0.001205887457570043,
+      "importance_std": 0.00025249910916209136
+    },
+    {
+      "feature": "is_dry_season",
+      "importance_mean": 0.000826535450416066,
+      "importance_std": 0.00018043479840381194
+    },
+    {
+      "feature": "hotspot_max_7d",
+      "importance_mean": 0.0007672621094830578,
+      "importance_std": 0.00018129701837160377
+    },
+    {
+      "feature": "province_code",
+      "importance_mean": 0.0007400816254578224,
+      "importance_std": 9.225641452913788e-05
+    }
+  ]
+}

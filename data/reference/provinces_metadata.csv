@@ -1,0 +1,35 @@
+province,province_id,island_group,lat,lon,peat_share_pct,is_peat_province
+Aceh,Aceh,Sumatra,4.20,96.75,4.8,1
+Bali,Bali,Bali & Nusa Tenggara,-8.34,115.09,0.0,0
+Bangka-Belitung Islands,Kepulauan Bangka Belitung,Sumatra,-2.74,106.44,3.5,1
+Banten,Banten,Java,-6.41,106.06,0.0,0
+Bengkulu,Bengkulu,Sumatra,-3.58,102.35,2.5,1
+Central Java,Jawa Tengah,Java,-7.15,110.14,0.0,0
+Central Kalimantan,Kalimantan Tengah,Kalimantan,-2.45,113.92,19.6,1
+Central Sulawesi,Sulawesi Tengah,Sulawesi,-1.43,121.45,0.5,0
+East Java,Jawa Timur,Java,-7.54,112.24,0.0,0
+East Kalimantan,Kalimantan Timur,Kalimantan,0.50,116.42,2.7,1
+East Nusa Tenggara,Nusa Tenggara Timur,Bali & Nusa Tenggara,-8.66,121.08,0.0,0
+Gorontalo,Gorontalo,Sulawesi,0.70,122.45,0.0,0
+Jakarta Special Capital Region,DKI Jakarta,Java,-6.21,106.85,0.0,0
+Jambi,Jambi,Sumatra,-1.48,103.61,13.0,1
+Lampung,Lampung,Sumatra,-4.56,105.41,2.2,1
+Maluku,Maluku,Maluku & Papua,-3.24,130.15,0.1,0
+North Kalimantan,Kalimantan Utara,Kalimantan,3.07,116.04,3.1,1
+North Maluku,Maluku Utara,Maluku & Papua,1.57,127.81,0.0,0
+North Sulawesi,Sulawesi Utara,Sulawesi,0.62,123.98,0.0,0
+North Sumatra,Sumatera Utara,Sumatra,2.12,99.55,4.9,1
+Papua,Papua,Maluku & Papua,-4.27,138.08,11.0,1
+Riau,Riau,Sumatra,0.29,101.71,44.0,1
+Riau Islands,Kepulauan Riau,Sumatra,0.92,104.45,1.2,0
+South Kalimantan,Kalimantan Selatan,Kalimantan,-3.09,115.28,8.5,1
+South Sulawesi,Sulawesi Selatan,Sulawesi,-3.67,119.97,0.3,0
+South Sumatra,Sumatera Selatan,Sumatra,-3.32,104.92,14.8,1
+Southeast Sulawesi,Sulawesi Tenggara,Sulawesi,-4.14,122.17,0.2,0
+Special Region of Yogyakarta,DI Yogyakarta,Java,-7.88,110.43,0.0,0
+West Java,Jawa Barat,Java,-6.92,107.61,0.0,0
+West Kalimantan,Kalimantan Barat,Kalimantan,-0.28,111.48,11.8,1
+West Nusa Tenggara,Nusa Tenggara Barat,Bali & Nusa Tenggara,-8.65,117.36,0.0,0
+West Papua,Papua Barat,Maluku & Papua,-1.34,133.17,8.5,1
+West Sulawesi,Sulawesi Barat,Sulawesi,-2.84,119.23,0.2,0
+West Sumatra,Sumatera Barat,Sumatra,-0.74,100.80,3.2,1

@@ -117,6 +117,7 @@ def make_alert_pill(level: str) -> str:
     bg = ALERT_BG.get(level, "#e2e8f0")
     fg = ALERT_TEXT.get(level, "#1e293b")
     label = {
+        "Sangat Tinggi": "RISIKO SANGAT TINGGI",
         "Tinggi": "RISIKO TINGGI",
         "Sedang": "RISIKO SEDANG",
         "Rendah": "RISIKO RENDAH",
@@ -143,7 +144,8 @@ def build_risk_gauge(prob_siaga: float, high_cut: float, title: str) -> go.Figur
                 "steps": [
                     {"range": [0, 30], "color": "#bbf7d0"},
                     {"range": [30, high_pct], "color": "#fde68a"},
-                    {"range": [high_pct, 100], "color": "#fecaca"},
+                    {"range": [high_pct, 75], "color": "#fca5a5"},
+                    {"range": [75, 100], "color": "#dc2626"},
                 ],
                 "threshold": {
                     "line": {"color": "#dc2626", "width": 3},
@@ -249,6 +251,7 @@ def build_folium_map(
         box-shadow: 0 2px 10px rgba(15, 23, 42, 0.12);
     ">
       <div style="font-weight: 700; margin-bottom: 6px;">Tingkat Risiko 7 Hari</div>
+      <div style="margin-bottom: 3px;"><span style="display:inline-block;width:12px;height:12px;background:#991b1b;border-radius:3px;margin-right:6px;"></span>Sangat Tinggi</div>
       <div style="margin-bottom: 3px;"><span style="display:inline-block;width:12px;height:12px;background:#ef4444;border-radius:3px;margin-right:6px;"></span>Tinggi</div>
       <div style="margin-bottom: 3px;"><span style="display:inline-block;width:12px;height:12px;background:#f59e0b;border-radius:3px;margin-right:6px;"></span>Sedang</div>
       <div><span style="display:inline-block;width:12px;height:12px;background:#22c55e;border-radius:3px;margin-right:6px;"></span>Rendah</div>
@@ -335,6 +338,7 @@ def main() -> None:
     with tab1:
         st.caption("Pembaruan cuaca: **{}**".format(active_date))
 
+        n_crit = int((filtered_df["alert_level"] == "Sangat Tinggi").sum())
         n_high = int((filtered_df["alert_level"] == "Tinggi").sum())
         n_med = int((filtered_df["alert_level"] == "Sedang").sum())
         n_low = int((filtered_df["alert_level"] == "Rendah").sum())
@@ -342,37 +346,40 @@ def main() -> None:
 
         k1, k2, k3, k4 = st.columns(4)
         with k1:
+            crit_sub = (
+                "Tertinggi: {} ({:.0f}%)".format(top_row["province_id"], float(top_row["prob_pct"]))
+                if n_crit > 0
+                else "Prioritas utama"
+            )
             st.markdown(
-                '<div class="kpi-card" style="border-top: 4px solid #ef4444;">'
-                '<div class="kpi-label">Risiko Tinggi</div>'
-                '<div class="kpi-value" style="color:#b91c1c;">{}</div>'
-                '<div class="kpi-sub">Provinsi perlu perhatian segera</div></div>'.format(n_high),
+                '<div class="kpi-card" style="border-top: 4px solid #991b1b;">'
+                '<div class="kpi-label">Sangat Tinggi</div>'
+                '<div class="kpi-value" style="color:#7f1d1d;">{}</div>'
+                '<div class="kpi-sub">{}</div></div>'.format(n_crit, crit_sub),
                 unsafe_allow_html=True,
             )
         with k2:
             st.markdown(
-                '<div class="kpi-card" style="border-top: 4px solid #f59e0b;">'
-                '<div class="kpi-label">Risiko Sedang</div>'
-                '<div class="kpi-value" style="color:#b45309;">{}</div>'
-                '<div class="kpi-sub">Provinsi perlu dipantau</div></div>'.format(n_med),
+                '<div class="kpi-card" style="border-top: 4px solid #ef4444;">'
+                '<div class="kpi-label">Tinggi</div>'
+                '<div class="kpi-value" style="color:#dc2626;">{}</div>'
+                '<div class="kpi-sub">Perlu perhatian segera</div></div>'.format(n_high),
                 unsafe_allow_html=True,
             )
         with k3:
             st.markdown(
-                '<div class="kpi-card" style="border-top: 4px solid #22c55e;">'
-                '<div class="kpi-label">Risiko Rendah</div>'
-                '<div class="kpi-value" style="color:#15803d;">{}</div>'
-                '<div class="kpi-sub">Kondisi relatif aman</div></div>'.format(n_low),
+                '<div class="kpi-card" style="border-top: 4px solid #f59e0b;">'
+                '<div class="kpi-label">Sedang</div>'
+                '<div class="kpi-value" style="color:#b45309;">{}</div>'
+                '<div class="kpi-sub">Perlu dipantau</div></div>'.format(n_med),
                 unsafe_allow_html=True,
             )
         with k4:
             st.markdown(
-                '<div class="kpi-card" style="border-top: 4px solid #0f766e;">'
-                '<div class="kpi-label">Provinsi Paling Rawan</div>'
-                '<div class="kpi-value" style="font-size:1.2rem;">{}</div>'
-                '<div class="kpi-sub">Tingkat risiko: <strong>{:.0f}%</strong></div></div>'.format(
-                    top_row["province_id"], float(top_row["prob_pct"])
-                ),
+                '<div class="kpi-card" style="border-top: 4px solid #22c55e;">'
+                '<div class="kpi-label">Rendah</div>'
+                '<div class="kpi-value" style="color:#15803d;">{}</div>'
+                '<div class="kpi-sub">Kondisi relatif aman</div></div>'.format(n_low),
                 unsafe_allow_html=True,
             )
 

@@ -16,24 +16,28 @@ ALERT_COLORS: Dict[str, str] = {
     "Rendah": "#22c55e",
     "Sedang": "#f59e0b",
     "Tinggi": "#ef4444",
+    "Sangat Tinggi": "#991b1b",
 }
 
 ALERT_BG: Dict[str, str] = {
     "Rendah": "#dcfce7",
     "Sedang": "#fef3c7",
     "Tinggi": "#fee2e2",
+    "Sangat Tinggi": "#7f1d1d",
 }
 
 ALERT_TEXT: Dict[str, str] = {
     "Rendah": "#166534",
     "Sedang": "#92400e",
     "Tinggi": "#991b1b",
+    "Sangat Tinggi": "#ffffff",
 }
 
 ALERT_ORDER: Dict[str, int] = {
-    "Tinggi": 0,
-    "Sedang": 1,
-    "Rendah": 2,
+    "Sangat Tinggi": 0,
+    "Tinggi": 1,
+    "Sedang": 2,
+    "Rendah": 3,
 }
 
 MONTH_NAMES_ID: Dict[int, str] = {
@@ -189,13 +193,20 @@ def fetch_live_open_meteo(
         return None, "Fallback snapshot ({})".format(exc)
 
 
-def classify_alert(prob: float, low_cut: float = 0.30, high_cut: float = 0.44) -> str:
-    """Map continuous P(Siaga) into 3 operational alert tiers."""
+def classify_alert(
+    prob: float,
+    low_cut: float = 0.30,
+    high_cut: float = 0.44,
+    critical_cut: float = 0.75,
+) -> str:
+    """Map continuous P(Siaga) into 4 operational alert tiers."""
     if prob < low_cut:
         return "Rendah"
     if prob < high_cut:
         return "Sedang"
-    return "Tinggi"
+    if prob < critical_cut:
+        return "Tinggi"
+    return "Sangat Tinggi"
 
 
 def get_mitigation_recommendation(
@@ -206,6 +217,16 @@ def get_mitigation_recommendation(
 ) -> str:
     """Return concise, everyday prevention advice in Indonesian."""
     peat_flag = int(is_peat) == 1
+    if alert_level == "Sangat Tinggi":
+        if peat_flag:
+            return (
+                "Prioritas utama: Segera lakukan pengecekan lapangan di area lahan gambut, "
+                "aktifkan posko siaga kebakaran, pastikan lahan tetap basah, dan hentikan total segala pembakaran."
+            )
+        return (
+            "Prioritas utama: Segera lakukan pengecekan lapangan di area rawan, "
+            "aktifkan posko siaga dan regu pemadam lokal, serta hentikan total aktivitas pembakaran lahan."
+        )
     if alert_level == "Tinggi":
         if peat_flag:
             return (

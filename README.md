@@ -18,10 +18,11 @@ Aplikasi web berbasis **Streamlit + Folium + Plotly** untuk **Prediksi Probabili
 | **XGBoost (`thr=0.44`) — Terpilih** | **93,20%** | **80,64%** | **77,18%** | **0,7887** | **0,9677** | **0,8828** |
 
 - **Ambang Definisi Siaga (`T_siaga`):** Kuantil ke-85 pada data latih (> 131 hotspot VIIRS terakumulasi dalam 7 hari ke depan).
-- **Tingkat Peringatan Operasional 3 Warna:**
+- **Tingkat Peringatan Operasional 4 Warna (tampilan web):**
   - 🟢 **Rendah / Aman:** `P(Siaga) < 30%`
   - 🟡 **Sedang / Waspada:** `30% ≤ P(Siaga) < 44%`
-  - 🔴 **Tinggi / Siaga:** `P(Siaga) ≥ 44%`
+  - 🔴 **Tinggi / Siaga:** `44% ≤ P(Siaga) < 75%`
+  - 🟥 **Sangat Tinggi / Prioritas Utama:** `P(Siaga) ≥ 75%`
 - **Uji Ablasi:** Seluruh 4 kelompok fitur (**Riwayat Hotspot/Lag**, **Cuaca & Kekeringan**, **Musim & ENSO**, dan **Karakteristik Wilayah/Gambut**) terbukti berkontribusi positif terhadap performa model.
 
 ---

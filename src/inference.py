@@ -14,22 +14,22 @@ import requests
 
 ALERT_COLORS: Dict[str, str] = {
     "Rendah": "#22c55e",
-    "Sedang": "#f59e0b",
-    "Tinggi": "#ef4444",
-    "Sangat Tinggi": "#991b1b",
+    "Sedang": "#eab308",
+    "Tinggi": "#f97316",
+    "Sangat Tinggi": "#dc2626",
 }
 
 ALERT_BG: Dict[str, str] = {
     "Rendah": "#dcfce7",
-    "Sedang": "#fef3c7",
-    "Tinggi": "#fee2e2",
-    "Sangat Tinggi": "#7f1d1d",
+    "Sedang": "#fef9c3",
+    "Tinggi": "#ffedd5",
+    "Sangat Tinggi": "#dc2626",
 }
 
 ALERT_TEXT: Dict[str, str] = {
     "Rendah": "#166534",
-    "Sedang": "#92400e",
-    "Tinggi": "#991b1b",
+    "Sedang": "#a16207",
+    "Tinggi": "#c2410c",
     "Sangat Tinggi": "#ffffff",
 }
 

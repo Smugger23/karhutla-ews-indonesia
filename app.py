@@ -143,9 +143,9 @@ def build_risk_gauge(prob_siaga: float, high_cut: float, title: str) -> go.Figur
                 "bordercolor": "#cbd5e1",
                 "steps": [
                     {"range": [0, 30], "color": "#bbf7d0"},
-                    {"range": [30, high_pct], "color": "#fde68a"},
-                    {"range": [high_pct, 75], "color": "#fca5a5"},
-                    {"range": [75, 100], "color": "#dc2626"},
+                    {"range": [30, high_pct], "color": "#fef08a"},
+                    {"range": [high_pct, 75], "color": "#fdba74"},
+                    {"range": [75, 100], "color": "#f87171"},
                 ],
                 "threshold": {
                     "line": {"color": "#dc2626", "width": 3},
@@ -251,9 +251,9 @@ def build_folium_map(
         box-shadow: 0 2px 10px rgba(15, 23, 42, 0.12);
     ">
       <div style="font-weight: 700; margin-bottom: 6px;">Tingkat Risiko 7 Hari</div>
-      <div style="margin-bottom: 3px;"><span style="display:inline-block;width:12px;height:12px;background:#991b1b;border-radius:3px;margin-right:6px;"></span>Sangat Tinggi</div>
-      <div style="margin-bottom: 3px;"><span style="display:inline-block;width:12px;height:12px;background:#ef4444;border-radius:3px;margin-right:6px;"></span>Tinggi</div>
-      <div style="margin-bottom: 3px;"><span style="display:inline-block;width:12px;height:12px;background:#f59e0b;border-radius:3px;margin-right:6px;"></span>Sedang</div>
+      <div style="margin-bottom: 3px;"><span style="display:inline-block;width:12px;height:12px;background:#dc2626;border-radius:3px;margin-right:6px;"></span>Sangat Tinggi</div>
+      <div style="margin-bottom: 3px;"><span style="display:inline-block;width:12px;height:12px;background:#f97316;border-radius:3px;margin-right:6px;"></span>Tinggi</div>
+      <div style="margin-bottom: 3px;"><span style="display:inline-block;width:12px;height:12px;background:#eab308;border-radius:3px;margin-right:6px;"></span>Sedang</div>
       <div><span style="display:inline-block;width:12px;height:12px;background:#22c55e;border-radius:3px;margin-right:6px;"></span>Rendah</div>
     </div>
     """
@@ -352,25 +352,25 @@ def main() -> None:
                 else "Prioritas utama"
             )
             st.markdown(
-                '<div class="kpi-card" style="border-top: 4px solid #991b1b;">'
+                '<div class="kpi-card" style="border-top: 4px solid #dc2626;">'
                 '<div class="kpi-label">Sangat Tinggi</div>'
-                '<div class="kpi-value" style="color:#7f1d1d;">{}</div>'
+                '<div class="kpi-value" style="color:#dc2626;">{}</div>'
                 '<div class="kpi-sub">{}</div></div>'.format(n_crit, crit_sub),
                 unsafe_allow_html=True,
             )
         with k2:
             st.markdown(
-                '<div class="kpi-card" style="border-top: 4px solid #ef4444;">'
+                '<div class="kpi-card" style="border-top: 4px solid #f97316;">'
                 '<div class="kpi-label">Tinggi</div>'
-                '<div class="kpi-value" style="color:#dc2626;">{}</div>'
+                '<div class="kpi-value" style="color:#ea580c;">{}</div>'
                 '<div class="kpi-sub">Perlu perhatian segera</div></div>'.format(n_high),
                 unsafe_allow_html=True,
             )
         with k3:
             st.markdown(
-                '<div class="kpi-card" style="border-top: 4px solid #f59e0b;">'
+                '<div class="kpi-card" style="border-top: 4px solid #eab308;">'
                 '<div class="kpi-label">Sedang</div>'
-                '<div class="kpi-value" style="color:#b45309;">{}</div>'
+                '<div class="kpi-value" style="color:#ca8a04;">{}</div>'
                 '<div class="kpi-sub">Perlu dipantau</div></div>'.format(n_med),
                 unsafe_allow_html=True,
             )

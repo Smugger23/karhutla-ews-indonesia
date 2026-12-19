@@ -214,12 +214,12 @@ def get_mitigation_recommendation(
             )
         return (
             "Tingkatkan kewaspadaan dan patroli di wilayah rawan. "
-            "Segera laporkan asap atau titik api kepada petugas setempat dan jangan membakar lahan."
+            "Segera laporkan asap atau titik panas kepada petugas setempat dan jangan membakar lahan."
         )
     if alert_level == "Sedang":
         if peat_flag or float(dry_spell) >= 5:
             return (
-                "Pantau kondisi cuaca kering dan kemunculan titik api setiap hari. "
+                "Pantau kondisi cuaca kering dan kemunculan titik panas setiap hari. "
                 "Ingatkan warga sekitar agar tidak membuka lahan dengan cara dibakar."
             )
         return (
@@ -229,7 +229,7 @@ def get_mitigation_recommendation(
     if float(hotspot_7d) > 20:
         return (
             "Risiko kebakaran 7 hari ke depan tergolong rendah, namun tetap periksa sisa "
-            "titik api di lapangan dan hindari pembakaran lahan."
+            "titik panas di lapangan dan hindari pembakaran lahan."
         )
     return (
         "Kondisi saat ini relatif aman. Tetap lakukan pemantauan harian pada cuaca dan "
@@ -248,9 +248,9 @@ def identify_risk_drivers(row: pd.Series) -> str:
     tmax = float(row.get("temp_max_7d", 0.0))
 
     if hs7 >= 100:
-        drivers.append("Banyak titik api dalam 7 hari terakhir ({:,.0f} titik)".format(hs7))
+        drivers.append("Banyak titik panas dalam 7 hari terakhir ({:,.0f} titik)".format(hs7))
     elif hs7 >= 20:
-        drivers.append("Ada aktivitas titik api ({:,.0f} titik dalam 7 hari)".format(hs7))
+        drivers.append("Ada aktivitas titik panas ({:,.0f} titik dalam 7 hari)".format(hs7))
 
     if peat >= 10.0:
         drivers.append("Memiliki area lahan gambut luas")
@@ -269,7 +269,7 @@ def identify_risk_drivers(row: pd.Series) -> str:
         drivers.append("Suhu udara cukup panas ({:.1f}°C)".format(tmax))
 
     if not drivers:
-        drivers.append("Curah hujan cukup dan titik api rendah")
+        drivers.append("Curah hujan cukup dan titik panas rendah")
 
     return " • ".join(drivers[:3])
 

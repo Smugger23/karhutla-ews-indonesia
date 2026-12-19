@@ -220,7 +220,7 @@ def build_folium_map(
                 "Provinsi:",
                 "Status Risiko:",
                 "Tingkat Risiko:",
-                "Titik Api (7 Hari):",
+                "Titik Panas (7 Hari):",
                 "Hujan (7 Hari):",
                 "Hari Tanpa Hujan:",
             ],
@@ -391,7 +391,7 @@ def main() -> None:
             "island_group": "Wilayah",
             "alert_level": "Status",
             "prob_pct": "Tingkat Risiko (%)",
-            "hotspot_sum_7d": "Titik Api (7 Hari)",
+            "hotspot_sum_7d": "Titik Panas (7 Hari)",
             "rain_sum_7d": "Hujan (7 Hari)",
             "dry_spell": "Hari Tanpa Hujan",
             "risk_drivers": "Penyebab Utama",
@@ -411,7 +411,7 @@ def main() -> None:
                     min_value=0.0,
                     max_value=100.0,
                 ),
-                "Titik Api (7 Hari)": st.column_config.NumberColumn("Titik Api (7 Hari)", format="%d"),
+                "Titik Panas (7 Hari)": st.column_config.NumberColumn("Titik Panas (7 Hari)", format="%d"),
                 "Hujan (7 Hari)": st.column_config.NumberColumn("Hujan (7 Hari)", format="%.1f mm"),
                 "Hari Tanpa Hujan": st.column_config.NumberColumn("Hari Tanpa Hujan", format="%d hari"),
             },
@@ -470,7 +470,7 @@ def main() -> None:
 
         with right_col:
             m1, m2 = st.columns(2)
-            m1.metric("Titik Api (7 Hari)", "{:,.0f} titik".format(float(prow["hotspot_sum_7d"])))
+            m1.metric("Titik Panas (7 Hari)", "{:,.0f} titik".format(float(prow["hotspot_sum_7d"])))
             m2.metric("Hujan (7 Hari)", "{:.1f} mm".format(float(prow["rain_sum_7d"])))
 
             m3, m4 = st.columns(2)
@@ -533,7 +533,7 @@ def main() -> None:
             title="Bulan Paling Rawan Kebakaran — {} (Merah = Musim Kemarau)".format(selected_label),
             height=340,
             margin=dict(l=10, r=10, t=45, b=10),
-            yaxis_title="Rata-rata Titik Api per Bulan",
+            yaxis_title="Rata-rata Titik Panas per Bulan",
         )
         st.plotly_chart(fig_seas, use_container_width=True)
 
@@ -550,15 +550,15 @@ def main() -> None:
                 marker_color="#ea580c",
                 text=yearly["hotspots_snpp"].map(lambda v: "{:,.0f}".format(float(v))),
                 textposition="outside",
-                hovertemplate="Tahun %{x}: %{y:,.0f} titik api<extra></extra>",
+                hovertemplate="Tahun %{x}: %{y:,.0f} titik panas<extra></extra>",
             )
         )
         fig_yearly.update_layout(
-            title="Riwayat Titik Api per Tahun (2016–2026) — {}".format(selected_label),
+            title="Riwayat Titik Panas per Tahun (2016–2026) — {}".format(selected_label),
             height=330,
             margin=dict(l=10, r=10, t=45, b=10),
             xaxis=dict(type="category", title="Tahun"),
-            yaxis_title="Total Titik Api",
+            yaxis_title="Total Titik Panas",
         )
         st.plotly_chart(fig_yearly, use_container_width=True)
 

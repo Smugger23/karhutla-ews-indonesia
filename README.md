@@ -29,7 +29,7 @@ Aplikasi web berbasis **Streamlit + Folium + Plotly** untuk **Prediksi Probabili
 ## Fitur Aplikasi Web (2 Tab Simpel)
 
 1. **🗺️ Peta Risiko:** Peta interaktif Indonesia 34 provinsi (OpenStreetMap), 4 kartu ringkasan risiko (Tinggi, Sedang, Rendah, dan Provinsi Paling Rawan), filter wilayah/pulau & lahan gambut, data cuaca terkini Open-Meteo (dengan data cadangan otomatis jika *offline*), daftar provinsi prioritas lengkap dengan saran pencegahan, serta tombol unduh CSV.
-2. **📍 Cek Provinsi:** Pilih provinsi tertentu untuk melihat status & meteran tingkat risiko 7 hari, penyebab utama, saran pencegahan, 4 metrik cuaca/titik api utama, grafik prakiraan cuaca 7 hari ke depan, serta grafik **Bulan Paling Rawan Kebakaran** (Jan–Des).
+2. **📍 Cek Provinsi:** Pilih provinsi tertentu untuk melihat status & meteran tingkat risiko 7 hari, penyebab utama, saran pencegahan, 4 metrik cuaca/titik panas utama, grafik prakiraan cuaca 7 hari ke depan, serta grafik **Bulan Paling Rawan Kebakaran** (Jan–Des).
 
 *(Seluruh detail evaluasi model, uji ablasi, feature importance, dan analisis galat tersimpan lengkap di [notebooks/01_train_and_evaluate.ipynb](notebooks/01_train_and_evaluate.ipynb), [models/model_metadata.json](models/model_metadata.json), serta folder [figures/](figures/).)*
 

@@ -325,7 +325,7 @@ def main() -> None:
         st.subheader("Tentang Aplikasi")
         st.caption(
             "Prediksi 7 hari ke depan menggunakan model AI yang dilatih dari data 2012–2026 "
-            "(akurasi uji 93,2%).\n\n"
+            "(akurasi uji 93,3%).\n\n"
             "Tim BINUS University: Dixon Edward, Jonathan Yauri, Benaya Christandena Alfa.\n\n"
             "*Sebagai informasi awal; keputusan lapangan tetap mengacu pada instansi resmi (BMKG, KLHK, BNPB).*"
         )

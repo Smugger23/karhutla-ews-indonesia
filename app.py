@@ -210,7 +210,7 @@ def build_folium_map(
             props["temp_str"] = "-"
             props["peat_str"] = "-"
 
-    m = folium.Map(location=[-2.2, 118.0], zoom_start=5, tiles="CartoDB positron", control_scale=True)
+    m = folium.Map(location=[-2.2, 118.0], zoom_start=5, tiles="OpenStreetMap", control_scale=True)
 
     folium.GeoJson(
         geo_copy,
@@ -256,8 +256,8 @@ def build_folium_map(
     legend_html = """
     <div style="
         position: fixed;
-        bottom: 24px;
-        left: 24px;
+        top: 14px;
+        right: 14px;
         z-index: 9999;
         background-color: rgba(255, 255, 255, 0.94);
         border: 1px solid #cbd5e1;

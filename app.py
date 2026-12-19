@@ -537,6 +537,31 @@ def main() -> None:
         )
         st.plotly_chart(fig_seas, use_container_width=True)
 
+        yearly = (
+            prov_trends[(prov_trends["year"] >= 2016) & (prov_trends["year"] <= 2026)]
+            .groupby("year", as_index=False)["hotspots_snpp"]
+            .sum()
+            .sort_values("year")
+        )
+        fig_yearly = go.Figure(
+            go.Bar(
+                x=yearly["year"].astype(str),
+                y=yearly["hotspots_snpp"],
+                marker_color="#ea580c",
+                text=yearly["hotspots_snpp"].map(lambda v: "{:,.0f}".format(float(v))),
+                textposition="outside",
+                hovertemplate="Tahun %{x}: %{y:,.0f} titik api<extra></extra>",
+            )
+        )
+        fig_yearly.update_layout(
+            title="Riwayat Titik Api per Tahun (2016–2026) — {}".format(selected_label),
+            height=330,
+            margin=dict(l=10, r=10, t=45, b=10),
+            xaxis=dict(type="category", title="Tahun"),
+            yaxis_title="Total Titik Api",
+        )
+        st.plotly_chart(fig_yearly, use_container_width=True)
+
 
 if __name__ == "__main__":
     main()

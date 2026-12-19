@@ -26,12 +26,12 @@ Aplikasi web berbasis **Streamlit + Folium + Plotly** untuk **Prediksi Probabili
 
 ---
 
-## Fitur Aplikasi Web (4 Tab)
+## Fitur Aplikasi Web (2 Tab Simpel)
 
-1. **🗺️ Peta Peringatan Dini Nasional:** Peta *choropleth* Folium interaktif 34 provinsi, 4 kartu KPI nasional, prakiraan cuaca *live* Open-Meteo 7 hari (dengan *fallback* snapshot otomatis jika *offline*), tabel prioritas pengawasan + rekomendasi mitigasi per provinsi, serta ekspor CSV.
-2. **📊 Detail Provinsi & Tren Historis:** *Gauge* probabilitas Siaga, ringkasan pemicu risiko dominan, grafik prakiraan cuaca 7 hari ke depan (Open-Meteo), serta tren historis bulanan hotspot vs curah hujan dan pola musiman kemarau/hujan.
-3. **🎛️ Simulator Skenario ("What-If"):** Uji sensitivitas model secara *real-time* menggunakan *slider* Bulan, Indeks ONI (El Niño/La Niña), curah hujan harian/7h/30h, *dry spell*, suhu maksimum, kelembaban, kecepatan angin, dan hotspot 7 hari terakhir (beserta 3 *preset* cepat).
-4. **📈 Evaluasi Model & Uji Ablasi:** Tabel & grafik perbandingan model vs *baseline*, uji ablasi 4 kelompok fitur, *Top-15 Permutation Feature Importance*, analisis galat per musim & klaster gambut, serta galeri visualisasi EDA & evaluasi.
+1. **🗺️ Peta Risiko:** Peta interaktif Indonesia 34 provinsi (OpenStreetMap), 4 kartu ringkasan risiko (Tinggi, Sedang, Rendah, dan Provinsi Paling Rawan), filter wilayah/pulau & lahan gambut, data cuaca terkini Open-Meteo (dengan data cadangan otomatis jika *offline*), daftar provinsi prioritas lengkap dengan saran pencegahan, serta tombol unduh CSV.
+2. **📍 Cek Provinsi:** Pilih provinsi tertentu untuk melihat status & meteran tingkat risiko 7 hari, penyebab utama, saran pencegahan, 4 metrik cuaca/titik api utama, grafik prakiraan cuaca 7 hari ke depan, serta grafik **Bulan Paling Rawan Kebakaran** (Jan–Des).
+
+*(Seluruh detail evaluasi model, uji ablasi, feature importance, dan analisis galat tersimpan lengkap di [notebooks/01_train_and_evaluate.ipynb](notebooks/01_train_and_evaluate.ipynb), [models/model_metadata.json](models/model_metadata.json), serta folder [figures/](figures/).)*
 
 ---
 

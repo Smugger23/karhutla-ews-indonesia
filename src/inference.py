@@ -204,78 +204,72 @@ def get_mitigation_recommendation(
     dry_spell: float,
     hotspot_7d: float,
 ) -> str:
-    """Return concise operational guidance in Indonesian based on alert tier and peatland status."""
+    """Return concise, everyday prevention advice in Indonesian."""
     peat_flag = int(is_peat) == 1
     if alert_level == "Tinggi":
         if peat_flag:
             return (
-                "SIAGA DARURAT GAMBUT: Aktifkan patroli terpadu Manggala Agni/BPBD di kubah gambut, "
-                "lakukan pembasahan & pengecekan sekat kanal, serta siapkan operasi TMC/water bombing."
+                "Perbanyak patroli rutin di area lahan gambut, jaga agar tanah tetap basah, "
+                "dan hindari aktivitas membakar lahan atau sampah di sekitar hutan."
             )
         return (
-            "SIAGA TINGGI: Tingkatkan patroli darat di area rawan, posko siaga 24 jam, "
-            "larangan tegas pembukaan lahan dengan bakar, dan verifikasi lapangan hotspot VIIRS."
+            "Tingkatkan kewaspadaan dan patroli di wilayah rawan. "
+            "Segera laporkan asap atau titik api kepada petugas setempat dan jangan membakar lahan."
         )
     if alert_level == "Sedang":
         if peat_flag or float(dry_spell) >= 5:
             return (
-                "WASPADA AKTIF: Pantau anomali hotspot VIIRS harian, periksa ketinggian muka air tanah gambut, "
-                "dan intensifkan sosialisasi pencegahan kepada masyarakat sekitar."
+                "Pantau kondisi cuaca kering dan kemunculan titik api setiap hari. "
+                "Ingatkan warga sekitar agar tidak membuka lahan dengan cara dibakar."
             )
         return (
-            "WASPADA: Lakukan pemantauan rutin cuaca kering dan titik panas harian serta kesiagaan logistik "
-            "regu pemadam di tingkat kabupaten/kecamatan."
+            "Lakukan pemantauan rutin pada area rawan kebakaran dan pastikan peralatan "
+            "pemadam dasar siap digunakan jika diperlukan."
         )
     if float(hotspot_7d) > 20:
         return (
-            "PEMANTAUAN TERKENDALI: Risiko 7 hari rendah, tetapi tetap verifikasi sisa hotspot lokal "
-            "dan edukasi pencegahan pembakaran lahan."
+            "Risiko kebakaran 7 hari ke depan tergolong rendah, namun tetap periksa sisa "
+            "titik api di lapangan dan hindari pembakaran lahan."
         )
     return (
-        "AMAN / PEMANTAUAN RUTIN: Kondisi meteorologis relatif aman; lanjutkan pemantauan harian "
-        "hotspot satelit dan curah hujan."
+        "Kondisi saat ini relatif aman. Tetap lakukan pemantauan harian pada cuaca dan "
+        "area rawan kebakaran."
     )
 
 
 def identify_risk_drivers(row: pd.Series) -> str:
-    """Summarize top 2-3 human-readable risk drivers for a province row."""
+    """Summarize top 2-3 simple, easy-to-read reasons behind the risk level."""
     drivers: List[str] = []
     hs7 = float(row.get("hotspot_sum_7d", 0.0))
     peat = float(row.get("peat_share_pct", 0.0))
     dry = float(row.get("dry_spell", 0.0))
     rain7 = float(row.get("rain_sum_7d", 0.0))
-    oni = float(row.get("oni", 0.0))
     is_dry = int(row.get("is_dry_season", 0))
     tmax = float(row.get("temp_max_7d", 0.0))
 
     if hs7 >= 100:
-        drivers.append("Lonjakan hotspot 7h ({:.0f} titik)".format(hs7))
+        drivers.append("Banyak titik api dalam 7 hari terakhir ({:,.0f} titik)".format(hs7))
     elif hs7 >= 20:
-        drivers.append("Aktivitas hotspot terdeteksi ({:.0f} titik/7h)".format(hs7))
+        drivers.append("Ada aktivitas titik api ({:,.0f} titik dalam 7 hari)".format(hs7))
 
     if peat >= 10.0:
-        drivers.append("Dominasi lahan gambut ({:.1f}%)".format(peat))
+        drivers.append("Memiliki area lahan gambut luas")
     elif peat >= 2.0:
-        drivers.append("Provinsi bergambut ({:.1f}%)".format(peat))
+        drivers.append("Termasuk wilayah dengan lahan gambut")
 
     if dry >= 5:
-        drivers.append("Hari kering beruntun ({:.0f} hari)".format(dry))
+        drivers.append("Sudah {:.0f} hari tidak turun hujan".format(dry))
     elif rain7 < 20.0:
-        drivers.append("Curah hujan 7h rendah ({:.1f} mm)".format(rain7))
-
-    if oni >= 0.5:
-        drivers.append("Fase El Niño (ONI +{:.2f})".format(oni))
-    elif oni <= -0.5:
-        drivers.append("Fase La Niña (ONI {:.2f})".format(oni))
+        drivers.append("Curah hujan 7 hari terakhir sangat rendah")
 
     if is_dry == 1 and len(drivers) < 3:
-        drivers.append("Periode musim kemarau")
+        drivers.append("Sedang memasuki musim kemarau")
 
     if tmax >= 33.5 and len(drivers) < 3:
-        drivers.append("Suhu maksimum tinggi ({:.1f}°C)".format(tmax))
+        drivers.append("Suhu udara cukup panas ({:.1f}°C)".format(tmax))
 
     if not drivers:
-        drivers.append("Curah hujan cukup & aktivitas hotspot rendah")
+        drivers.append("Curah hujan cukup dan titik api rendah")
 
     return " • ".join(drivers[:3])
 
@@ -362,92 +356,3 @@ def build_inference_table(
 
     work = work.sort_values(["prob_siaga", "hotspot_sum_7d"], ascending=[False, False]).reset_index(drop=True)
     return work, active_date, is_live_active
-
-
-def simulate_scenario(
-    base_row: pd.Series,
-    model: Any,
-    metadata: Dict[str, Any],
-    params: Dict[str, float],
-) -> Dict[str, Any]:
-    """Compute what-if Siaga probability while keeping lag and drought features coherent."""
-    features_order: List[str] = list(metadata["features"])
-    cuts = metadata.get("alert_cuts", {"low_max": 0.30, "high_min": 0.44})
-    low_cut = float(cuts.get("low_max", 0.30))
-    high_cut = float(cuts.get("high_min", metadata.get("prob_threshold", 0.44)))
-
-    sim = base_row.copy()
-
-    month_num = int(params.get("month", sim.get("month", 9)))
-    sim["month"] = month_num
-    sim["month_sin"] = float(np.sin(2.0 * np.pi * month_num / 12.0))
-    sim["month_cos"] = float(np.cos(2.0 * np.pi * month_num / 12.0))
-    sim["is_dry_season"] = 1 if month_num in DRY_SEASON_MONTHS else 0
-
-    sim["oni"] = float(params.get("oni", sim["oni"]))
-    rain_today = float(params.get("precipitation_sum", sim["precipitation_sum"]))
-    rain_7d = float(params.get("rain_sum_7d", sim["rain_sum_7d"]))
-    rain_30d = max(rain_7d, float(params.get("rain_sum_30d", sim["rain_sum_30d"])))
-
-    sim["precipitation_sum"] = rain_today
-    sim["rain_sum_7d"] = rain_7d
-    sim["rain_sum_14d"] = float(round(min(rain_30d, rain_7d + (rain_30d - rain_7d) * 0.33), 2))
-    sim["rain_sum_30d"] = rain_30d
-    sim["dry_spell"] = float(params.get("dry_spell", sim["dry_spell"]))
-
-    tmax_7d = float(params.get("temp_max_7d", sim["temp_max_7d"]))
-    rh_7d = float(params.get("rh_mean_7d", sim["rh_mean_7d"]))
-    sim["temp_max_7d"] = tmax_7d
-    sim["temperature_2m_max"] = tmax_7d
-    sim["rh_mean_7d"] = rh_7d
-    sim["relative_humidity_2m_mean"] = rh_7d
-    sim["wind_speed_10m_max"] = float(params.get("wind_speed_10m_max", sim["wind_speed_10m_max"]))
-
-    hs7 = float(params.get("hotspot_sum_7d", sim["hotspot_sum_7d"]))
-    base_14 = float(base_row.get("hotspot_sum_14d", 0.0))
-    base_30 = float(base_row.get("hotspot_sum_30d", 0.0))
-    base_days_since = int(base_row.get("days_since_last_hotspot", 0))
-
-    if hs7 <= 0.0:
-        sim["hotspot_today"] = 0.0
-        sim["hotspot_sum_3d"] = 0.0
-        sim["hotspot_sum_7d"] = 0.0
-        sim["hotspot_max_7d"] = 0.0
-        sim["hotspot_ewm_7d"] = 0.0
-        sim["hotspot_sum_14d"] = 0.0
-        sim["hotspot_sum_30d"] = float(max(0.0, base_30 - base_14))
-        sim["hotspot_trend_7d"] = 0.0
-        sim["days_since_last_hotspot"] = max(7, base_days_since)
-    else:
-        sim["hotspot_sum_7d"] = hs7
-        sim["hotspot_today"] = float(round(hs7 / 7.0, 2))
-        sim["hotspot_sum_3d"] = float(round(hs7 * 3.0 / 7.0, 2))
-        sim["hotspot_ewm_7d"] = float(round(hs7 / 7.0, 2))
-        sim["hotspot_max_7d"] = float(round(hs7 / 3.5, 2))
-        sim["hotspot_sum_14d"] = float(round(hs7 * 1.9, 2))
-        sim["hotspot_sum_30d"] = float(round(hs7 * 3.8, 2))
-        sim["hotspot_trend_7d"] = float(round(hs7 - (hs7 * 0.9), 2))
-        sim["days_since_last_hotspot"] = 0
-
-    X_sim = pd.DataFrame([sim[features_order].to_dict()])[features_order].astype(float)
-    prob_sim = float(model.predict_proba(X_sim)[0, 1])
-    prob_base = float(base_row.get("prob_siaga", prob_sim))
-
-    alert_base = classify_alert(prob_base, low_cut, high_cut)
-    alert_sim = classify_alert(prob_sim, low_cut, high_cut)
-    mitigation_sim = get_mitigation_recommendation(
-        alert_sim,
-        int(sim["is_peat_province"]),
-        float(sim["dry_spell"]),
-        float(sim["hotspot_sum_7d"]),
-    )
-
-    return {
-        "prob_base": prob_base,
-        "prob_sim": prob_sim,
-        "delta_prob": prob_sim - prob_base,
-        "alert_base": alert_base,
-        "alert_sim": alert_sim,
-        "mitigation_sim": mitigation_sim,
-        "sim_features": sim,
-    }

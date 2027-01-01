@@ -310,6 +310,7 @@ def fetch_live_firms(
 
         live_df = pd.DataFrame(live_rows)
         active_date = str(live_df["hotspot_date"].iloc[0])
+        return live_df, "VIIRS NOAA-21 NRT berhasil dimuat ({})".format(active_date)
     except Exception as exc:
         return None, "Hotspot live tidak tersedia; menggunakan data snapshot ({})".format(exc)
 
